@@ -25,20 +25,19 @@ Solução desenvolvida em **Google Apps Script** para automatizar de ponta a pon
 O script opera de forma orientada a eventos (*Event-Driven*) por meio do gatilho `OnFormSubmit`, utilizando exclusão mútua para garantir integridade transacional na contagem de vagas:
 
 ```mermaid
-flowchart TD
-    A[Envio do Google Forms] -->|Trigger OnFormSubmit| B[LockService: Exclusão Mútua]
-    B --> C[Leitura Dinâmica por Cabeçalho]
-    C --> D{Faixa Etária Isenta?}
-    D -->|0 a 7 anos| E[Cortesia: Não consome vaga]
-    D -->|8+ anos| F[Contabiliza Vaga ou Excedente]
-    E --> G[Gera Hiperlink WhatsApp na Planilha]
+flowchart LR
+    A([Google Forms]) -->|OnFormSubmit| B[LockService<br/>Exclusão Mútua]
+    B --> C[Leitura Dinâmica<br/>por Cabeçalho]
+    C --> D{Faixa<br/>Isenta?}
+    D -->|0 a 7 anos| E[Cortesia<br/>Não ocupa vaga]
+    D -->|8+ anos| F[Contabiliza Vaga<br/>ou Excedente]
+    E --> G[Link WhatsApp<br/>+ E-mail HTML]
     F --> G
-    G --> H[Envia Comprovante HTML via MailApp]
-    H --> I[Atualiza Vagas Restantes no Forms]
-    I --> J{Total >= Limite de Vagas?}
-    J -->|Sim| K[Encerra Formulário Automaticamente]
-    J -->|Não| L[Libera Lock]
-    K --> L
+    G --> H[Atualiza Saldo<br/>no Forms]
+    H --> I{Lotado?}
+    I -->|Sim| J[Fecha Forms]
+    I -->|Não| K([Libera Lock])
+    J --> K
 ```
 
 ---
